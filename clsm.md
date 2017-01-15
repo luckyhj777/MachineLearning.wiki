@@ -1,4 +1,4 @@
-다음은 2014년 microsoft research에서 발표한 논문 : (clsm)[http://www.iro.umontreal.ca/~lisa/pointeurs/ir0895-he-2.pdf] 대한 리뷰이다.
+다음은 2014년 microsoft research에서 발표한 논문 : (clsm)[http://www.iro.umontreal.ca/~lisa/pointeurs/ir0895-he-2.pdf] 대한 리뷰이다. 이미 semantic model에 대한 지식이 있다면, 또는 빠르게 clsm에 대해 알고 싶다면 배경은 건너뛰도록 한다. 
 
 ## 배경
 
@@ -12,4 +12,8 @@ representation)를 letter-trigram vector로 변환한다(word hashing layer). �
  논문에서 clsm은 CNN과 같은 방법을 IR에 적용한 첫 성공적인 시도라고 주장한다. 다만 보편적인 CNN과의 주된 차이점은 convolution 연산이 letter-trigram 표현 공간에서 내재적으로 적용된다는 점이다. 
 
  그럼 어떻게 적용되는지 좀 더 상세하게 살펴보자.
- 
+
+## CLSM에 대해서
+
+ CLSM의 아키텍쳐는 다음과 같다.  
+[image1](https://cloud.githubusercontent.com/assets/22187245/21962805/cf4b690a-db71-11e6-8ee9-cd5d796a7e45.png)
