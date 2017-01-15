@@ -66,4 +66,4 @@ representation)를 letter-trigram vector로 변환한다(word hashing layer). �
 ## IR에서 CLSM 학습하기
 
     * 쿼리에 대해서 클릭된 문서와 쿼리가 관련 있다.
-    * 주어진 쿼리에 대해 클릭된 문서들 사이의 Semantic Relevance Score를 최대화하기 위해, 쿼리가 주어졌을 때, softmax를 통해 사후확률을 구하면 아래와 같다.
+
