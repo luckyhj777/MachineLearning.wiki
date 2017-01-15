@@ -62,6 +62,7 @@ representation)를 letter-trigram vector로 변환한다(word hashing layer). �
      v : Global feature vector
 6. IR에서는 쿼리와 문서의 관련성을 아래와 같이 계산할 수 있다.
     * ![](https://cloud.githubusercontent.com/assets/22187245/21962834/30217364-db72-11e6-9397-7e8a0230f7f8.png)
+    *
 
 ## IR에서 CLSM 학습하기
 
