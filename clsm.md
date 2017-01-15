@@ -16,4 +16,24 @@ representation)를 letter-trigram vector로 변환한다(word hashing layer). �
 ## CLSM에 대해서
  
  clsm 아키텍쳐를 보자. 
+
 ![](https://cloud.githubusercontent.com/assets/22187245/21962805/cf4b690a-db71-11e6-8ee9-cd5d796a7e45.png)
+
+** 피드 포워드 단계에서 아래와 같은 순서로 진행된다 **
+1. 쿼리/문서 --> word-n-gram layer (by sliding window)
+    * 입력된 단어 시퀀스(여기에서는 쿼리와 문서)는 고정된 크기의 window에 의해 슬라이딩 되며 n-gram 레이어를 얻는다. 그림에서의 window 크기는 3이므로 3-gram 레이어를 얻는다.
+   
+2. word-n-gram layer --> letter-trigram layer (by Word hashing method)
+    * 변환 목적 : 개별 단어 w를 one-hot 벡터로 나타낼 수도 있지만 사전 크기 만큼의 차원이 요구되므로 비효율적이다. 영어 뿐 아니라 어떤 언어라도 단어 단위가 되면 그 크기가 극단적으로 증가할 수 있지만 문자 단위의 letter-trigram은 한정된 크기를 갖는다. 
+    * dssm과 동일하게 word hashing 방법을 이용한다. 
+        * ex> 단어 boy는 다음의 세그멘트로 쪼개질 수 있다. 
+            * (#-b-o, b-o-y, o-y-#)
+            * 이것을 벡터로 표현하면, https://cloud.githubusercontent.com/assets/22187245/21962808/d8bdace6-db71-11e6-9eee-cfd55ee64526.png
+        * 여기서 the letter-trigram matrix Wf는 단어를 letter-trigram count vector로 변환하는 매트릭스이므로 학습이 필요 없다. 
+        * letter-trigram count vector는 한정된 크기의 벡터이며, 훈련데이터에서 보지 못한 새로운 단어에 대해서도 표현가능하다.
+        * word-n-gram은 각 텀에 대한 letter-trigram 벡터를 이어붙여 아래와 같이 표현할 수 있다. 
+            * 여기서 n = 2d+1 (n은 윈도우 크기)
+            * t번째 word-n-gram ![](https://cloud.githubusercontent.com/assets/22187245/21962811/ded061f0-db71-11e6-9da4-cd324c1a1608.png)
+    * 실험에서는 training set에서 관찰된 30K의 유니크한 letter-trigram으로 표현하였다. 따라서 letter-trigram 레이어의 차원은 n x 30K인데 여기서 윈도우의 크기 n은 3이므로 90K가 된다. (위 아키텍쳐를 보자)
+
+3. 
