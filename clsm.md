@@ -29,7 +29,7 @@ representation)를 letter-trigram vector로 변환한다(word hashing layer). �
     * dssm과 동일하게 word hashing 방법을 이용한다. 
         * ex> 단어 boy는 다음의 세그멘트로 쪼개질 수 있다. 
             * (#-b-o, b-o-y, o-y-#)
-            * 이것을 벡터로 표현하면, https://cloud.githubusercontent.com/assets/22187245/21962808/d8bdace6-db71-11e6-9eee-cfd55ee64526.png
+            * 이것을 벡터로 표현하면, ![](https://cloud.githubusercontent.com/assets/22187245/21962808/d8bdace6-db71-11e6-9eee-cfd55ee64526.png)
         * 여기서 the letter-trigram matrix Wf는 단어를 letter-trigram count vector로 변환하는 매트릭스이므로 학습이 필요 없다. 
         * letter-trigram count vector는 한정된 크기의 벡터이며, 훈련데이터에서 보지 못한 새로운 단어에 대해서도 표현가능하다.
         * word-n-gram은 각 텀에 대한 letter-trigram 벡터를 이어붙여 아래와 같이 표현할 수 있다. 
