@@ -16,4 +16,4 @@ representation)를 letter-trigram vector로 변환한다(word hashing layer). �
 ## CLSM에 대해서
 
  CLSM의 아키텍쳐는 다음과 같다.  
-[image1](https://cloud.githubusercontent.com/assets/22187245/21962805/cf4b690a-db71-11e6-8ee9-cd5d796a7e45.png)
+[Image1](https://cloud.githubusercontent.com/assets/22187245/21962805/cf4b690a-db71-11e6-8ee9-cd5d796a7e45.png)
