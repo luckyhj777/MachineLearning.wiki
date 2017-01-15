@@ -20,6 +20,7 @@ representation)를 letter-trigram vector로 변환한다(word hashing layer). �
 ![](https://cloud.githubusercontent.com/assets/22187245/21962805/cf4b690a-db71-11e6-8ee9-cd5d796a7e45.png)
 
 ** 피드 포워드 단계에서 아래와 같은 순서로 진행된다 **
+
 1. 쿼리/문서 --> word-n-gram layer (by sliding window)
     * 입력된 단어 시퀀스(여기에서는 쿼리와 문서)는 고정된 크기의 window에 의해 슬라이딩 되며 n-gram 레이어를 얻는다. 그림에서의 window 크기는 3이므로 3-gram 레이어를 얻는다.
    
