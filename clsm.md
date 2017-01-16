@@ -64,7 +64,18 @@ representation)를 letter-trigram vector로 변환한다(word hashing layer). �
     * ![](https://cloud.githubusercontent.com/assets/22187245/21962834/30217364-db72-11e6-9397-7e8a0230f7f8.png)
     
 
-## CLSM에 대해서
+## IR을 위해, CLSM 학습하기.
  
- clsm 아키텍쳐를 보자. 
+CLSM의 훈련 데이터는 상용 검색 엔진에 의해 로깅되는 clickthrough 데이터이다. 
+Clickthrough 데이터는 쿼리와 클릭된 문서로 구성된다. 
+가정 : 쿼리는 쿼리에 대해 클릭된 문서와 관련성이 높다.
+방법 : 쿼리가 주어졌을 때, 클릭된 문서와의 **semantic relevance score**를 최대화 하는 방법으로 트레이닝한다.   
 
+* **semantic relevance score** 구하기
+    * 쿼리와 긍정적인 문서 사이의 **semantic relevance score**는 쿼리가 주어졌을 때, softmax를 통한 주어진 쿼리에 대한 문서의 사후확률로 구할 수 있다.
+    * ![](https://cloud.githubusercontent.com/assets/22187245/21962838/3eb17ad2-db72-11e6-9972-d98c153c74ec.png)
+        *  감마는 smoothing factor 
+        *  D는 랭크 되기 위한 후보 문서들의 집합 
+        *  각각의 (query, clicked-document)에 대해, (Q, D+)는 각각 Q가 쿼리, D+가 클릭된 문서이며, D는 D+와 j개의 랜덤하게 선택된 클릭이 일어나지 않은 문서를 포함한다. 
+    * 모델 파라미터들은 트레이닝 셋에 대해서 쿼리가 주어졌을 때, 클릭 문서들의 likelihood를 최대화 하는 방향으로 학습되며 이것은 아래의 loss fuction을 최소화하는 것과 같다.
+        * ![](https://cloud.githubusercontent.com/assets/22187245/21962839/44aac448-db72-11e6-9971-ad290e217f60.png)
