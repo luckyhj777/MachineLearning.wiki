@@ -65,4 +65,5 @@ representation)를 letter-trigram vector로 변환한다(word hashing layer). �
     
 
 ## IR에서 CLSM 학습하기
-    * 
+
+    *
