@@ -1,4 +1,4 @@
-다음은 2014년 microsoft research에서 발표한 논문 : (clsm)[http://www.iro.umontreal.ca/~lisa/pointeurs/ir0895-he-2.pdf] 대한 리뷰이다. 이미 semantic model에 대한 지식이 있다면, 또는 빠르게 clsm에 대해 알고 싶다면 배경은 건너뛰도록 한다. 
+다음은 2014년 microsoft research에서 발표한 논문 : [clsm](http://www.iro.umontreal.ca/~lisa/pointeurs/ir0895-he-2.pdf) 대한 리뷰이다. 이미 semantic model에 대한 지식이 있다면, 또는 빠르게 clsm에 대해 알고 싶다면 배경은 건너뛰도록 한다. 
 
 ## 배경
 
