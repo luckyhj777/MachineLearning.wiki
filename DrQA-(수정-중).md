@@ -42,6 +42,16 @@ Finally, our full system
 is evaluated using multiple benchmarks. 
 최종적으로, 우리의 전체 시스템은 다양한 기준들을 이용하여 평가되었다. 특히, 그 성능이 멀티태스크 러닝과 원거리 감독이 싱글 태스트 훈련과 비교되었음에도 불구하고 모든 데이터 셋에 대해서 개선됨 을 보인다.
 
-우리의 시스템: DrQA
-1 Document Retriever
-2. Document Reader
+DrQA는 다음의 두가지 컴퍼넌트로 구성된다. 
+1 Document Retriever module (non-machine learning): 관련한 문서를 찾는 모듈
+  * 우선 검색스페이스를 좁히고 관련있을 가능성이 높은 문서들만 읽는데 초점을 맞추기 위한 효과적인 검색 시스템 
+  * term-vector 모델 scoring을 따르는 간단한 역 인덱스 룩업은 위키피디아 검색 API에 기반한 빌트-인 엘라스틱 서치와 비교할 때, 많은 질의 유형을 위한 일에 꽤 잘 수행한다. 문서와 질의들은 tf-idf가 가중된 bag-of-word 벡터들이므로 비교된다. 우리의 시스템은 그에더하여 로컬 단어 순서를 n-gram feature들로 된 계산으로 취급함으로서 개선한다. 속도와 메모리 효율성을 보존하면서 가장 성능좋은 시스템은 bigram counts를 이용한다. 
+  * 각 질의로부터 5개의 위키피디아 문서들을 return하도록 셋팅한다.
+
+2. Document Reader : 기계 이해 모델. 하나의 문서 또는 작은 컬렉션의 문서들로부터 답을 추출. Documnet Reader는 기계 이해 태스크에서 뉴럴네트워크의 최근 성공에 영감을 얻었다.
+  l개의 토큰들{q1, . . . , ql}로 이루어진 질의 q와 하나의 패러그래프가 m개의 토큰들{p1, . . . , pm}로 구성된 n개의 패러그래프로된 하나의 문서 또는 문서들의 작은 집합이 주어졌을 때, 각각의 패러그래프를 차례로 적용한 다음 궁극적으로 예측된 답과 결합하는 RNN 모델을 개발한다.  
+Our method works as follows:
+  * Paragraph encoding
+    {p1, . . . , pm} = RNN({p˜1, . . . , p˜m}),
+  * Question encoding
+  * Prediction
