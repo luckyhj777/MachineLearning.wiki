@@ -2,6 +2,7 @@
 
 ## Papers
 * [Convolutional latent semantic model(CLSM)](https://github.com/luckyhj777/MachineLearning/wiki/clsm)
+* [Reading Wikipedia to Answer Open-Domain Questions](https://github.com/luckyhj777/MachineLearning/wiki/DrQA)
 
 ## Books
 * [Neural Networks and Deep Learning_Chapter2](https://github.com/luckyhj777/MachineLearning/wiki/NeuralNetworksandDeepLearning_Chapter2)
