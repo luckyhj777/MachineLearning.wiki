@@ -6,3 +6,6 @@
 * 텐서플로를 이용하여, 모델을 학습한다. Use Tensorflow to train the model to recognize digits by having it "look" at thousands of examples (and run our first Tensorflow session to do so)
 * 모델 정확도를 측정한다.
 * 결과를 개선하기 위해, multilayer convolutional neural network 를 테스트한다.
+
+# iPython notebook
+* https://gist.github.com/luckyhj777/c70e6ccd267ba1af69903b10545227e4
