@@ -22,3 +22,5 @@
   * 이미지가 특정클래스에 있을 근거를 계산하기 위해, 픽셀 intensities의 가중합을 한다.
  * 그 근거를 확률로 변환한다.
  
+# iPython Notebook
+* https://gist.github.com/luckyhj777/5a4f67151e456ce3cdd112dd7accda3b
