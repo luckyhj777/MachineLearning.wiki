@@ -57,7 +57,13 @@ https://www.tensorflow.org/tutorials/deep_cnn#model_inputs의 내용 요약
 ![image](https://user-images.githubusercontent.com/22187245/34471739-f8809b1a-ef93-11e7-8185-26a068b25e38.png)
 
 ### Model Training
+* N-way 분류를 수행하기 위해 네트워크를 학습하는 일반적인 방법은 softmax regression이라고도 불리는 multinomial logistic regression이다. Softmax regression은 소프트맥스 비선형을 네트워크의 출력에 적용하고, 노말라이즈된 예측과 레이블의 1-hot 인코딩사이의 크로스엔트로피를 계산한다. 공식화를 위해 모든 학습된 변수들에 일반적인 가중치 디케이 loss를 적용한다. 모델의 타겟 함수는 크로스엔트로피 로스와 loss()함수에 의해 리턴되는 모든 이러한 가중치 decay 텀들의 합이다.
+* The train() 함수는 그레디언트를 계산하고 학습된 변수를 업데이트함으로써 타겟함수를 최소화하는 연산을 추가한다. 이미지들의 하나의 배치에 모델을 학습하고 업데이트하기 위해 필요한 모든 계산들을 수행하는 연산을 리턴한다.
 
 ## Launching and Training the Model
-
+python cifar10_train.py
+CPU장비에서 하였으므로 min_fraction_of_examples_in_queue in cifar10_input.py.을 0.1로 수정하여 시간을 단축시켰으며, 너무 시간이 오래걸릴 것 같아 중간에 끊음.
+![image](https://user-images.githubusercontent.com/22187245/34471758-486295b6-ef94-11e7-86ed-6a542fa1898b.png)
+![image](https://user-images.githubusercontent.com/22187245/34471751-2c0cb716-ef94-11e7-9f32-f271fd06747e.png)
 ## Evaluating a Model
+![image](https://user-images.githubusercontent.com/22187245/34471748-1d3881d4-ef94-11e7-846b-4c40b8589762.png)
