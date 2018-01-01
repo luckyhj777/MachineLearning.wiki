@@ -6,3 +6,4 @@
 * [MNIST For ML Beginners](https://github.com/luckyhj777/MachineLearning/wiki/mnist)
 * [Deep MNIST for Experts](https://github.com/luckyhj777/MachineLearning/wiki/deepMnist)
 * [speech-representation-and-data-exploration](https://github.com/luckyhj777/MachineLearning/wiki/speech-representation-and-data-exploration)
+* [DeepCNN](https://github.com/luckyhj777/MachineLearning/wiki/deepcnn)
