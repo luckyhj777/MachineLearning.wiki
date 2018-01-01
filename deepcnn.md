@@ -50,3 +50,14 @@ https://www.tensorflow.org/tutorials/deep_cnn#model_inputs의 내용 요약
  * 랜덤하게 왼쪽에서 오른쪽으로 왜곡
  * 랜덤하게 이미지 휘도를 왜곡
  * 랜덤하게 이미지 대조 왜곡
+
+### Model Prediction
+* 예측의 logit을 계산하는 연산을 추가하는 inference() 함수에 의해 예측 구성
+![image](https://user-images.githubusercontent.com/22187245/34471733-db00648a-ef93-11e7-86ed-f37d5f690438.png)
+![image](https://user-images.githubusercontent.com/22187245/34471739-f8809b1a-ef93-11e7-8185-26a068b25e38.png)
+
+### Model Training
+
+## Launching and Training the Model
+
+## Evaluating a Model
