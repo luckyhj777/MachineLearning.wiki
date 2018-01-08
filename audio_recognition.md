@@ -1,4 +1,4 @@
-https://www.tensorflow.org/tutorials/audio_recognition의 내용 요약 및 코드 설명
+https://www.tensorflow.org/tutorials/audio_recognition의 내용 발췌 및 실행 과정
 ## Overview
 * 10개의 다른 단어들을 인식하는 기본적인 음성인식 네트워크
 * 실제 음성인식은 더 복잡하지만, 이미지를 위한 MNIST처럼 기본적인 기술들의 이해를 위한 예. 
