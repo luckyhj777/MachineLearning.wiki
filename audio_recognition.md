@@ -77,6 +77,9 @@ Convolution network에 기반하며, 오디오는 시간에 따른 1차원의 �
 cd tensorflow
 bazel run examples/wav_to_spectrogram:wav_to_spectrogram -- --input_wav=/tmp/speech_dataset/happy/ab00c4b2_nohash_0.wav --output_png=/tmp/spectrogram.png
 * build에러가 나서, git pull받은 후 다시 위의 명령어 실행.
+* 바젤이란?
+ * 구글에서 개발한 빌드도구로서, 어떤 사이즈의 소프트웨어든 안정적이고 빠르게 빌드하는 빌드 도구. 양이 많거나 여러가지 언어를 컴파일하는 프로젝트, 다양한 플랫폼을 설치해야하는 프로젝트에 유용하다.
+ * 텐서플로는 여러 언어를 사용하고 있고, 훈련된 데이터 그래프가 무겁기 때문에 데모 빌드를 위해서는 바젤을 사용한다.
 
 
 
