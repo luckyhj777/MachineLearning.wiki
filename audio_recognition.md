@@ -68,3 +68,16 @@ Convolution network에 기반하며, 오디오는 시간에 따른 1차원의 �
 
 이러한 처리 스텝에 의해 만들어진 이미지는 끝에 Fully- connected lay가 있는 멀티 레이어 CNN에 피드되며,tensorflow/examples/speech_commands/models.py에 정의된다.
 
+## 바젤 맥 환경 설치 
+* https://docs.bazel.build/versions/master/install-os-x.html (jdk8설치 후 바젤 설치)
+* bazel run tensorflow/examples/wav_to_spectrogram:wav_to_spectrogram -- \
+--input_wav=/tmp/speech_dataset/happy/ab00c4b2_nohash_0.wav \
+--output_png=/tmp/spectrogram.png 
+* 위의 명령어 실행시, 에러가 나면, 위치를 바꿔 실행한다.
+cd tensorflow
+bazel run examples/wav_to_spectrogram:wav_to_spectrogram -- --input_wav=/tmp/speech_dataset/happy/ab00c4b2_nohash_0.wav --output_png=/tmp/spectrogram.png
+* build에러가 나서, git pull받은 후 다시 위의 명령어 실행.
+
+
+
+
