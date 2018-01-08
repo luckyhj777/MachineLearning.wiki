@@ -7,4 +7,4 @@
 * [Deep MNIST for Experts](https://github.com/luckyhj777/MachineLearning/wiki/deepMnist)
 * [speech-representation-and-data-exploration](https://github.com/luckyhj777/MachineLearning/wiki/speech-representation-and-data-exploration)
 * [DeepCNN](https://github.com/luckyhj777/MachineLearning/wiki/deepcnn)
-* [audio_recognition](https://github.com/luckyhj777/MachineLearning/wiki/audio_recognition)
+* [Audio Recognition](https://github.com/luckyhj777/MachineLearning/wiki/audio_recognition)
