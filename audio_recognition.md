@@ -4,6 +4,9 @@ https://www.tensorflow.org/tutorials/audio_recognition의 내용 발췌 및 실�
 * 실제 음성인식은 더 복잡하지만, 이미지를 위한 MNIST처럼 기본적인 기술들의 이해를 위한 예. 
 * 1초 오디오 클립을 silence, an unknown word, "yes", "no", "up", "down", "left", "right", "on", "off", "stop", or "go"로 분류하는 모델을 만들 것이다. 이 모델은 안드로이드에서도 실행 가능할 것이다.
 
+## 소스 구조 
+
+
 ## Training
 * 깃으로 텐서플로 소스를 받아서, python tensorflow/examples/speech_commands/train.py를 실행한다.
 * Speech Commands dataset를 다운로드한다. 이 데이터 셋은 사람들이 말한 30개의 다른 단어들로 된 65000개의 WAVE 오디오 파일들로 구성된다.
