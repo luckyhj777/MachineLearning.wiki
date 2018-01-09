@@ -18,6 +18,7 @@ input_data.py "입력 데이터 전처리"
 ![image](https://user-images.githubusercontent.com/22187245/34698839-a4bf94c4-f51d-11e7-9ffb-20aa14fc5f22.png)
 input_data.py
 ![image](https://user-images.githubusercontent.com/22187245/34698764-398debce-f51d-11e7-8513-cab1c87c472d.png)
+![image](https://user-images.githubusercontent.com/22187245/34699355-26cc5bc6-f520-11e7-9928-ae272f658edf.png)
 
 ## Training
 * 깃으로 텐서플로 소스를 받아서, python tensorflow/examples/speech_commands/train.py를 실행한다.
