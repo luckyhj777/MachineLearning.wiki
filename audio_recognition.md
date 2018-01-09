@@ -5,7 +5,19 @@ https://www.tensorflow.org/tutorials/audio_recognition의 내용 발췌 및 실�
 * 1초 오디오 클립을 silence, an unknown word, "yes", "no", "up", "down", "left", "right", "on", "off", "stop", or "go"로 분류하는 모델을 만들 것이다. 이 모델은 안드로이드에서도 실행 가능할 것이다.
 
 ## 소스 구조 
-
+![image](https://user-images.githubusercontent.com/22187245/34698584-370c5878-f51c-11e7-84ee-335690a96f8e.png)
+train.py
+* 모델 셋팅
+![image](https://user-images.githubusercontent.com/22187245/34698911-fe1dbcda-f51d-11e7-8d52-647d94c32192.png)
+* 디폴트로 "conv"
+![image](https://user-images.githubusercontent.com/22187245/34698955-3a41dade-f51e-11e7-81c1-c6e70c02445d.png)
+model.py "모델 생성"- create_model
+![image](https://user-images.githubusercontent.com/22187245/34698994-75df2f60-f51e-11e7-9df2-3d3cf3561f45.png)
+![image](https://user-images.githubusercontent.com/22187245/34699044-a686a936-f51e-11e7-96eb-3c681f178f93.png)
+input_data.py "입력 데이터 전처리"
+![image](https://user-images.githubusercontent.com/22187245/34698839-a4bf94c4-f51d-11e7-9ffb-20aa14fc5f22.png)
+input_data.py
+![image](https://user-images.githubusercontent.com/22187245/34698764-398debce-f51d-11e7-8513-cab1c87c472d.png)
 
 ## Training
 * 깃으로 텐서플로 소스를 받아서, python tensorflow/examples/speech_commands/train.py를 실행한다.
