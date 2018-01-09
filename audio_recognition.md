@@ -4,7 +4,7 @@ https://www.tensorflow.org/tutorials/audio_recognition의 내용 발췌 및 실�
 * 실제 음성인식은 더 복잡하지만, 이미지를 위한 MNIST처럼 기본적인 기술들의 이해를 위한 예. 
 * 1초 오디오 클립을 silence, an unknown word, "yes", "no", "up", "down", "left", "right", "on", "off", "stop", or "go"로 분류하는 모델을 만들 것이다. 이 모델은 안드로이드에서도 실행 가능할 것이다.
 
-## 소스 구조 
+## 소스 구조
 ![image](https://user-images.githubusercontent.com/22187245/34698584-370c5878-f51c-11e7-84ee-335690a96f8e.png)
 train.py
 * 모델 셋팅
@@ -69,11 +69,21 @@ I0730 16:53:47.289078   55030 train.py:217] Step #1: rate 0.001000, accuracy 7.0
 
 ## Tensorboard
 * tensorboard --logdir /tmp/retrain_logs
+* http://localhost:6006/#scalars&run=train&runSelectionState=eyJ0cmFpbiI6dHJ1ZSwidmFsaWRhdGlvbiI6dHJ1ZX0%3D
 
 ## Training Finished
 * 트레이닝 몇시간 후, 스크립트는 총 18,000 스텝을 실행하고, 최종 confusion matrix를 출력할 것이다. 디폴트 셋팅으로 정확도는 85~90% 사이이다. 
 
 ## Model 결과
+* 음성인식은 모바일 디바이스에서 유용하므로 그러한 플랫폼에서 동작할 수 있는 압축된 포맷으로 익스포트하고, 다음 명령을 실행한다.
+python tensorflow/examples/speech_commands/freeze.py \
+--start_checkpoint=/tmp/speech_commands_train/conv.ckpt-18000 \
+--output_file=/tmp/my_frozen_graph.pb
+* 프리징한 모델이 생성되면, label_wav.py로 테스트가능하다.
+python tensorflow/examples/speech_commands/label_wav.py \
+--graph=/tmp/my_frozen_graph.pb \
+--labels=/tmp/speech_commands_train/conv_labels.txt \
+--wav=/tmp/speech_dataset/left/a5d485dc_nohash_0.wav
 
 ## How does this Model Work?
  Convolutional Neural Networks for Small-footprint Keyword Spotting (http://www.isca-speech.org/archive/interspeech_2015/papers/i15_1478.pdf) 논문 기반이며, 최신 기술에 비해 비교적 간단하고 훈련이 빠르다.
@@ -81,7 +91,7 @@ Convolution network에 기반하며, 오디오는 시간에 따른 1차원의 �
 우리는 그러한 문제를 적절한 시간의 윈도우를 정의하고 윈도우의 오디오 신호를 이미지로 변환하는 이슈로 풀어낸다. 이것은 들어오는 오디오 샘플들을 작은 밀리세컨드의 짧은 세그먼트들로 그루핑하고 밴드 집합에서의 주파수 강도를 계산함으로써 해결한다. 세그멘트로부터 주파수 강도들의 각 집합은 숫자들의 벡터로서 처리되고, 2차원 배열로 형식화되기 위해, 시간에 위치된다. 이러한 값들의 배열은 단일 채널 이미지처럼 처리된다. 만약 오디오 샘플이 생성하는 이미지를 보려면, `wav_to_spectrogram tool을 실행하면 된다.
  텐서플로의 메모리 순서 때문에, 이 이미지에서의 시간은 일반적으로 스펙트로그램의 컨벤션에서 왼쪽에서 오른쪽으로 증가하는 것과는 달리 위에서 아래로 증가하고, 주파수는 왼쪽에서 오른쪽으로 증가한다. 떨어져있는 부분들을 볼 수 있는데, 첫번째 음절 "Ha"가 "ppy"와 떨어져있음을 알 수 있다. 사람의 귀는 주파수에 더 민감하기 때문에 음성인식에서는 전통적으로 MFCC( Mel-Frequency Cepstral Coefficients)의 집합으로 바꾼 표현으로 처리한다. 이 역시 이차원이며, 하나의 이미지로 처리될 수 있다. 만약 일반적인 사운드를 타겟팅하고 있다면, 이러한 스텝을 스킵하고, 직접 spectrograms을 이용해도 된다.
 
-이러한 처리 스텝에 의해 만들어진 이미지는 끝에 Fully- connected lay가 있는 멀티 레이어 CNN에 피드되며,tensorflow/examples/speech_commands/models.py에 정의된다.
+이러한 처리 스텝에 의해 만들어진 이미지는 끝에 Fully-connected layer가 있는 멀티 레이어 CNN에 피드되며,tensorflow/examples/speech_commands/models.py에 정의된다.
 
 ## 바젤 맥 환경 설치 
 * https://docs.bazel.build/versions/master/install-os-x.html (jdk8설치 후 바젤 설치)
@@ -95,7 +105,3 @@ bazel run examples/wav_to_spectrogram:wav_to_spectrogram -- --input_wav=/tmp/spe
 * 바젤이란?
  * 구글에서 개발한 빌드도구로서, 어떤 사이즈의 소프트웨어든 안정적이고 빠르게 빌드하는 빌드 도구. 양이 많거나 여러가지 언어를 컴파일하는 프로젝트, 다양한 플랫폼을 설치해야하는 프로젝트에 유용하다.
  * 텐서플로는 여러 언어를 사용하고 있고, 훈련된 데이터 그래프가 무겁기 때문에 데모 빌드를 위해서는 바젤을 사용한다.
-
-
-
-
