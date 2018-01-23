@@ -1,4 +1,4 @@
-## mac에 0.3.0 설치
+## pytorch 0.3.0을 맥에 설치하기
 * 환경 : (osx/conda/cuda(None)/python3.5)
 * http://pytorch.org/ 
 * conda install pytorch torchvision -c pytorch
