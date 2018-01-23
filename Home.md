@@ -8,3 +8,6 @@
 * [speech-representation-and-data-exploration](https://github.com/luckyhj777/MachineLearning/wiki/speech-representation-and-data-exploration)
 * [DeepCNN](https://github.com/luckyhj777/MachineLearning/wiki/deepcnn)
 * [Audio Recognition](https://github.com/luckyhj777/MachineLearning/wiki/audio_recognition)
+
+## Installation
+* [Pytorch](https://github.com/luckyhj777/MachineLearning/wiki/pytorch)
