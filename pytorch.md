@@ -11,3 +11,5 @@
 * pip3 install http://download.pytorch.org/whl/torch-0.3.0.post4-cp35-cp35m-macosx_10_6_x86_64.whl
 * pip3 install torchvision
 * 편의성을 위해, pip3 install jupyter
+* pyenv + virtualenv는 다음 링크 참조
+ * https://www.holaxprogramming.com/2017/07/15/python-virtual-environments/
