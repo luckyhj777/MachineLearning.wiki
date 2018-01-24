@@ -1,5 +1,6 @@
 ## 논문 
 * (https://arxiv.org/pdf/1704.00051.pdf)의 요약.
+* https://github.com/luckyhj777/MachineLearning/wiki/DrQA-(%EC%88%98%EC%A0%95-%EC%A4%91)
 
 ## 프로젝트 구조/ 설치/ 실행 (https://github.com/facebookresearch/DrQA)
 * coreNLP 이용을 위해서 필요한 것
