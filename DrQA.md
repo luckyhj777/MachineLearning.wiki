@@ -1,8 +1,8 @@
 ## 논문 
-### (https://arxiv.org/pdf/1704.00051.pdf)의 요약.
+* (https://arxiv.org/pdf/1704.00051.pdf)의 요약.
 
 ## 프로젝트 구조/ 설치/ 실행 (https://github.com/facebookresearch/DrQA)
-### coreNLP 이용을 위해서 필요한 것
+* coreNLP 이용을 위해서 필요한 것
 * 1. 클래스 패스 잡아줄 것
 * 2. 자바 8 버전 자바8 다운로드 후, 
    sudo ln -s /Library/Java/JavaVirtualMachines/jdk1.8.0_91.jdk/Contents/Home/bin/java /usr/bin/java
