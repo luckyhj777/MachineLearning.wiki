@@ -11,3 +11,6 @@
 
 ## Installation
 * [Pytorch](https://github.com/luckyhj777/MachineLearning/wiki/pytorch)
+
+## fun things
+* [구글 길찾기 AI](https://github.com/luckyhj777/MachineLearning/wiki/greed-cells)
