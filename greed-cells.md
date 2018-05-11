@@ -17,3 +17,5 @@
 
 * DeepMind Blog 
     * 인공 에이전트에의 격자 모양의 표현으로 길찾기
+Most animals, including humans, are able to flexibly navigate the world they live in – exploring new areas, returning quickly to remembered places, and taking shortcuts. Indeed, these abilities feel so easy and natural that it is not immediately obvious how complex the underlying processes really are. In contrast, spatial navigation remains a substantial challenge for artificial agents whose abilities are far outstripped by those of mammals.
+인간을 비롯한 대부분의 동물들은 
