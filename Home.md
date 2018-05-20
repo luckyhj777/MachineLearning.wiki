@@ -14,3 +14,6 @@
 
 ## fun things
 * [구글 길찾기 AI](https://github.com/luckyhj777/MachineLearning/wiki/greed-cells)
+
+## 선형대수학 주요 개념 요약
+https://github.com/luckyhj777/MachineLearning/wiki/LinearAlgebra
