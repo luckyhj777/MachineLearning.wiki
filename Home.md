@@ -2,6 +2,10 @@
 * [Convolutional latent semantic model(CLSM)](https://github.com/luckyhj777/MachineLearning/wiki/clsm)
 * [Reading Wikipedia to Answer Open-Domain Questions(DrQA)](https://github.com/luckyhj777/MachineLearning/wiki/DrQA)
 
+## Hands_on_ML Study(2019.5~2019.?)
+* [chapter1.The Machine Learning Landscape](https://github.com/luckyhj777/MachineLearning/wiki/chapt1_landscape)
+* [chapter3.Classification](https://github.com/luckyhj777/MachineLearning/wiki/chapt3_classification)
+
 ## Speech Recognition Study(2017.12~2017.1)
 * [MNIST For ML Beginners](https://github.com/luckyhj777/MachineLearning/wiki/mnist)
 * [Deep MNIST for Experts](https://github.com/luckyhj777/MachineLearning/wiki/deepMnist)
