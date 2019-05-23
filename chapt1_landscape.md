@@ -41,3 +41,5 @@
 # 테스트와 검증
     * training set/ validation set
     * 교차 검증 
+# Jupyter notebook
+    * https://nbviewer.jupyter.org/gist/luckyhj777/bc53701e5c0e0d21dd21257eed98be9b
