@@ -11,7 +11,7 @@
 
 ## System  Implementation
 app 추천 파이프라인의 3단계 : data 생성, 모델 학습, 모델 서빙
-    * Data Generation
+* Data Generation
         ** 학습 데이터를 생성한다 : 일정 기간 내의 이용자와 앱 노출 데이터 활용. 각각의 샘플은 하나의 노출에 대응
         * label : 노출된 앱이 설치되면 1, 그렇지 않으면 0
         * vocabularies를 생성한다. 범주형 피쳐(categorical feature)를 정수 ID에 매핑한 테이블들
