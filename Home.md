@@ -2,6 +2,10 @@
 * [Convolutional latent semantic model(CLSM)](https://github.com/luckyhj777/MachineLearning/wiki/clsm)
 * [Reading Wikipedia to Answer Open-Domain Questions(DrQA)](https://github.com/luckyhj777/MachineLearning/wiki/DrQA)
 
+## Papers Review(2020.7.23~2020.09.)
+* [Wide & Deep Learning for Recommender Systems](https://github.com/luckyhj777/MachineLearning/wiki/wide&deepModel)
+
+
 ## Hands_on_ML Study(2019.5~2019.?)
 * [chapter1.The Machine Learning Landscape](https://github.com/luckyhj777/MachineLearning/wiki/chapt1_landscape)
 * [chapter3.Classification](https://github.com/luckyhj777/MachineLearning/wiki/chapt3_classification)
