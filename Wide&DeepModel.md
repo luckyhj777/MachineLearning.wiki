@@ -10,11 +10,28 @@
 ### Joint Training of Wide & Deep Model
 
 ## System  Implementation
-### Data Generation
-
-### Model Training
-
-### Model Serving
+app 추천 파이프라인의 3단계 : data 생성, 모델 학습, 모델 서빙
+    * Data Generation
+        * 학습 데이터를 생성한다 : 일정 기간 내의 이용자와 앱 노출 데이터 활용. 각각의 샘플은 하나의 노출에 대응
+        * label : 노출된 앱이 설치되면 1, 그렇지 않으면 0
+        * vocabularies를 생성한다. 범주형 피쳐(categorical feature)를 정수 ID에 매핑한 테이블들
+        * 시스템은 최소 숫자 이상 발생한 모든 string feature들에 대한 ID공간을 계산한다.
+        * 연속적인 실수 피쳐들은 [0, 1]에 노말라이즈된다. 
+        * 정규화된 값은....... ?
+    * Model Training
+        * Figure 4
+            * input layer는 훈련데이터와 vocabularies를 받아 레이블이 있는 sparse하거나 dense한 피쳐들을 생성한다.
+            * wide component: 설치된 앱과 노출된 앱들의 크로스 곱(외적) 변환으로 구성된다.
+            * deep component: 32차원의 임베딩 벡터가 각각의 categorical feature에 대해 학습된다.  
+            * 모든 임베딩들을 dense feature들로 합치고, 약 1200 차원의 dense vectore가 만들어진다. 
+            * 이 벡터는 3개의 ReLU 레이어와 최종적으로는 logistic output unit에 피드된다.
+        * 이 모델은 5억건의 표본에서 학습되었다. 매 새로운 훈련 데이터가 있을 때마다 이 모델은 다시 학습이 필요하다. 그러나 매 시간 밑바닥부터 다시 학습하는 것은 계산 비용이 크고 데이터 도달부터 업데이트된 모델의 서빙까지 시간이 오래 걸린다. 이러한 어려움을 극복하기 위해, 이전 모델로부터 온 임베딩과 선형 모델로 새로운 모델을 초기화 하는 warm starting system 을 구현했다. 모델 server가 모델을 로딩하기 전에, 모델이 실시간 트래픽을 서브하는데 문제가 없는지 확인하기 위한 모의테스트를 한다. 경험적으로 전성검사처럼 이전 모델과 대조하여 모델 품질을 검증한다.
+    * Model Serving
+        * 모델 학습 및 검증되면, 그것을 모델 서버에 로드한다. 
+        * 각각의 요청에 대해 서버는 각 앱을 점수화하기 위해 앱 검색 시스템으로부터 앱 후보군과 이용자 feature들을 받는다.
+        * 그러면, 앱은 가장 높은 점수부터 가장 낮은 것까지 랭크되고,이용자에게 이 순서로 보여준다. 
+        * 이 점수들은 wide & deep model을 통과한 forward 추론을 실행하여 계산된다. 
+        * 각 요청에 약 10 ms로 서브하기 위해, 싱글 배치 추천 단계에서 모든 후보 앱들을 점수화하는 대신, 더 작은 배치들을 병렬로 실행함으로써, 멀티 쓰레드 병렬처리로 성능을 최적화했다.  
 
 ## Experiment Results
 ### App Aquisitions
