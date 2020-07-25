@@ -57,4 +57,3 @@ app 추천 파이프라인의 3단계 : data 생성, 모델 학습, 모델 서�
 
 ## Conclusion
 
-        * ![](https://cloud.githubusercontent.com/assets/22187245/21962839/44aac448-db72-11e6-9971-ad290e217f60.png)
