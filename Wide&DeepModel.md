@@ -3,11 +3,11 @@
 ## Introduction
 
 ## Recommender System Overview
-### The Wide Component
+* The Wide Component
 
-### The Deep Component
+* The Deep Component
 
-### Joint Training of Wide & Deep Model
+* Joint Training of Wide & Deep Model
 
 ## System  Implementation
 app 추천 파이프라인의 3단계 : data 생성, 모델 학습, 모델 서빙
