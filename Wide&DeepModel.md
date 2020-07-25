@@ -34,9 +34,17 @@ app 추천 파이프라인의 3단계 : data 생성, 모델 학습, 모델 서�
     * 각 요청에 약 10 ms로 서브하기 위해, 싱글 배치 추천 단계에서 모든 후보 앱들을 점수화하는 대신, 더 작은 배치들을 병렬로 실행함으로써, 멀티 쓰레드 병렬처리로 성능을 최적화했다.  
 
 ## Experiment Results
-### App Aquisitions
-
-### Serving Performance
+실세계 추천 시스템에서 라이브 실험을 실행하고, 앱 구매와 서빙 성능 두가지 면에서 모델을 평가했다.
+* App Aquisitions
+    * 3주 동안 A/B 테스팅 프레임워크에서 라이브 온라인 실험을 수행했다. 
+    * 대조군으로 이용자의 1%를 랜덤하게 선택하여, 이전 버전의 랭킹 모델- 많은 외적 피쳐 변환으로 매우 최적화된 wide-only logistic regression model- 에 의해 생성된 추천을 보여주었다. 
+    * 실험군으로 1%의 이용자는 위와 동일 집합의 피쳐들로 훈련된 wide & deep model에 의해 생성된 추천을 제공한다. 
+    * Table 1
+        * Wide & Deep 모델은 앱 스토어 랜딩 페이지의 앱 구매율을  대조군에 비해 3.9%(통계적으로 매우 높게) 향상시켰다. 
+        * 동일 피쳐와 뉴럴네트워크 구조로 된 deep model만 사용한 또 다른 1% 그룹과 비교했을 때에도 Wide & Deep 모델은 1% 증가로 deep-only model의 top에 올랐다. 
+    * 온라인 실험 외에도 Train set과 Test set을 분리한 오프라인 holdout set에 대한 AUC를 보여준다. Wide & Deep 모델이 약간 더 높은 오프라인 AUC를 가지며, 그 영향력은 온라인 트래픽에서 더 크다. 한가지 가능한 이유는 온라인 시스템은 generalization과 memorizationd을 섞어 새로운 탐색 추천을 생성하고 새로운 이용자 피드백을 학습할 수 있는 반면 오프라인 데이터 셋에서의 노출과 레이블은 고정되어 있다는 것이다. 
+* Serving Performance
+    * 
 
 ## Related Work
 
