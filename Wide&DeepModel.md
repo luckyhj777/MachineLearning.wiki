@@ -29,6 +29,15 @@
         * 낮은 차원의 dense embedding 벡터들은 forward pass에 있는 neural network의 hidden layer로 피드된다. 
         * 각각의 히든 레이어는 다음 계산을 수행한다. (2) 수식 여기서 l은 layer number, f 는 활성함수(주로 ReLU)이다. a^(l), b^(l), W^(l)은 각각 l번째 레이어의 activation, bias, 모델 가중치이다. 
 * Joint Training of Wide & Deep Model
+    * Figure1
+    * wide와 deep 컴퍼넌트는 예측치로서 각각의 ouput log odds의 가중합으로 결합된다. 그것은 그런 다음, joint training을 위해 하나의 공통의 로지스틱 손실 함수로 피드된다. 
+    * joint training 과 앙상블의 차이 
+        * 앙상블 : 개별 모델들이 서로 공유 없이 분리되어 학습되고, 각각의 예측이 훈련동안이 아닌, 추론에서만 결합된다. 
+        * joint training : wide와  deep component 모두에 더하여 훈련 시간동안 계산에 넣을 가중치들도 받아들임으로써 모든 파라미터들을 동시에 최적화한다. 
+        * 모델 사이즈에서도 차이가 있다. 앙상블은 훈련이 구별되므로, 합리적인 정확도를 만족시키기 위해서 개별 모델크기가 더 커질 필요가 있다. (더 많은 피쳐들과 변환), 반대로 joint training은 wide part는 full-size의 wide model에 비해 작은 수의 외적 피쳐 변환으로 deep part의 약점을 보충할 필요만 있다.
+    * Wide & Deep 모델의 joint training은 미니 배치 stochastic optimization에 의해 동시에 output으로부터 wide와 deep part 기울기를 백프로퍼게이션하여 이루어진다. 
+    * 이 실험에서, 모델의 wide part의 optimizer로는 L1 정규화 Follow-the-regularized-leader(FTRL) 알고리즘을, deep part로는 AdaGrad를 이용했다. 
+    * logistic regression 문제를 위해, 이 모델의 예측은 다음과 같다. 수식(3), Y는 binary class label 이고, σ(.)는 원본 피쳐들 x의 외적 변환, b는 이다.  W_wide_는 모든 wide model가중치 벡터이고, W_deep_은 최종 activation인 a^(lf)에 적용된다.
 
 ## System  Implementation
 app 추천 파이프라인의 3단계 : data 생성, 모델 학습, 모델 서빙
