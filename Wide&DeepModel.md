@@ -82,4 +82,3 @@ app 추천 파이프라인의 3단계 : data 생성, 모델 학습, 모델 서�
 ## Related Work
 
 ## Conclusion
-
