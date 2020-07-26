@@ -13,11 +13,21 @@
     * Figure1
     * 일반적인 선형 모델 y = w^t + b (y: 예측, x=[x1, x2,..., xd]:d개의 feature들의 벡터, w=[w1, w2, ..., wd]: 모델파라미터, b: bias)
     * 피쳐 집합은 raw하거나 변환된 입력 피쳐들을 포함한다. 
-    * 가장 중요한 변환 중 하나는 외적 변환(cross-product transformation)이다. 
-         * 
+    * 가장 주요 변환 중 하나는 외적 변환(cross-product transformation)이다. 
+         * (1) 수식
+         * c_ki_는 i번째 피쳐가 k번째 변환의 부분이면, 1, 그렇지 않으면 0이다. 
+         * 이것은 바이너리 피쳐들 사이의 상호작용을 찾고, 일반화 선형 모델에 비선형을 더한다.
 
 * The Deep Component
-
+    * Figure1
+    * feed-forward neural network
+    * 1. Dense Embeddings
+        * sparse 하고 높은 차원의 범주형 피쳐들은 임베딩 벡터라 불리는 낮은 차원의 dense 실수 벡터로 변환된다.
+        * 임베딩의 차원은 보통 O(10)에서 O(100)순이다.
+        * 임베딩 벡터들은 랜덤하게 초기화되고, 그 값은 모델 학습을 통해 최종적인 손실함수를 최소화하도록 학습된다.
+    * 2. Hidden Layers
+        * 낮은 차원의 dense embedding 벡터들은 forward pass에 있는 neural network의 hidden layer로 피드된다. 
+        * 각각의 히든 레이어는 다음 계산을 수행한다. (2) 수식 여기서 l은 layer number, f 는 활성함수(주로 ReLU)이다. a^(l), b^(l), W^(l)은 각각 l번째 레이어의 activation, bias, 모델 가중치이다. 
 * Joint Training of Wide & Deep Model
 
 ## System  Implementation
