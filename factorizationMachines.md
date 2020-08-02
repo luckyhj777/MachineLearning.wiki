@@ -31,8 +31,9 @@
     * FM과 SVM의 관계를 논의한다.
     * 1) Linear kernel
     * 2) Polynomial kernel
-
+   * SVM과 FM의 주요 차이는, parametrization이다. SVM은 모든 인터렉션 파라미터들 wi,j가 완벽하게 독립인 반면, FM은 factorize되고 그러므로 <vi, vj>와 <vi, vl>은 vi를 공유하며 상호간에 의존관계에 있다. 
 * Parameter Estimation Under Sparsity
+    * SVM은 매우 스파스한 문제들에 대해 성공적이지 않다. 예를들어, y(x)=w0+wu+wi라 할 때, xj는 j가 u이거나, j가 i일 때만 1이다. (변수가 i번째, 또는 u번째일 때만 1이라는 뜻) 
 * Summary
 
 ## FMs vs. other factorization model
