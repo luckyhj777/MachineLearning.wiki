@@ -14,9 +14,14 @@
     * Model : degree d=2인 fm에서 모델 파라미터는 w0, w, V를 예측한다. 여기서 V는 크기 k인 두 벡터의 내적이며, V 내의 열 vi는 k개의 요소들로 된 i번째 변수이다. k는 factorization의 차원을 정의하는 하이퍼파라미터이다.
     * 2-way FM은 변수들 사이의 single과 pairwise 관계를 찾는다. 
         * w0: global bias, w1: i번째 변수의 영향력, wi,j : i번째 변수와 j번째 변수 사이의 상관관계. 각각의 interaction에 대해, wi,j를 이용하는 대신, fm 모델은 그것을 factorizing한다. 이것이, sparsity 하에서 d>=2의 더 높은 인터렉션의 높은 품질의 파라미터 추정을 가능하게 하는 키이다.
+    * 양의 매트릭스 W에 대해, k가 충분히 크면, W=V*V^t를 만족시키는 V가 존재함은 잘 알려진 사실이다. FM은 만약 충분히 큰 k가 선택되면, 어떤 인터렉션 매트릭스 W도 표현할 수 있다. 
+    * 그러나, 복잡한 인터렉션을 추정할 충분한 데이터가 없으므로, 작은 k가 선택된다. 
+    * k를 제한하여 FM의 효과는 더 좋은 일반화와 sparsity 하에서도 개선된 매트릭스로 이끈다. 
 * Factorization Machines as Predictors
     * 
 * Learning Factorization Machines
+    * 선형 시간에 계산된다. 
+    * 모델 파라미터인 w0, w, V는 경사하강법에 의해 효과적으로 학습될 수 있다. 
 * d-way Factorization Machine
 
 ## FMs vs. SVMs
