@@ -3,6 +3,11 @@
 ## Introduction
 
 ## Prediction under sparsity
+* x가 매우 스파스한 문제를 풀고자 한다. 실세계에서는 큰 sparsity가 나타난다. (추천 시스템에서의 구입, 또는 텍스트 분석 등에서)
+* 이러한 문제의 한 원인은 큰 범주의 다양한 도메인을 처리한다는 것이다. 
+* 예 1> 영화 리뷰 시스템의 트랜젝션 데이터를 가정하자. 시스템은 이용자 u가 영화 i에 대해 특정 시간 t에 r {1,2,3,4,5}로 평점을 매긴 것을 기록한다. 
+    * feature vector : 1. 액티브 유저(one-hot) 2. 액티브 아이템(one-hot) 3. 다른 영화들에 대한 이용자 평점, 합이 1로 노말라이즈됨 4. 시간, 5.이전에 마지막으로 평점을 매긴 영화 one-hot  
+* FM은 SVM과 같은 일반적인 예측이며, 추천 시스템에만 제한된 것이 아닌, 어떤 실세계의 피쳐에도 적용가능하다.
 
 ## Factorization Machines
 * Factorization Machine Model
