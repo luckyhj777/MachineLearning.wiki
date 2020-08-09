@@ -23,6 +23,7 @@ Multi-gate Mixture-of-Experts(MMoE) 라 불리는 최신 멀티 태스크 학슴
     * 핵심은 공유 ReLU 레이어를  MoE 레이어로 교체하고 각각의 태스크에 대해 분리된 게이팅 네트워크를 추가하는 것이다. 
     * 우리의 랭킹 시스템에서는 공유되는 히든 레이어의 상위에 expert를 추가한다. Mixture-of expert레이어가 입력으로부터 모듈화된 정보를 학습하는데 도움이 되기 때문이다 이것은 입력 레이어나 더 낮은 히든 레이어의 상위에 직접 이용될 때, 멀티모달 피쳐 공간을 더 잘 모델링할 수 있다. 그러나 직접 MoE 레이어를 인풋 레이어에 적용하는 것은 모델 훈련과 서빙 코스트를 매우 증가시킬 수 있다. 왜냐하면, 인풋 레이어의 차원은 보통 히든 레이터에 비해 훨씬 크기 때문이다.
     * expert network의 구현은 ReLU 맥티베이션이 있는 멀티레이어 퍼셈트론과 동일하다. 주어진 태스크 k에 대해, 예측 yk와 마지막 히든레이어 hk, n개의 expert를 가진 MMoE 레이어의 태스크 k에 대한 출력 f^k(x)는 다음과 같이 표현될 수 있다. 
+    * 여기서, x는 낮은 레벨의 shared hidden embedding이고, g^k는 k에 대한 게이팅 네트워크, g(i)^k는 i번째 entry, f(i)^k는 i번째 expert이다. 게이팅 네트워크는 softmax를 이용한 입력의 간단한 선형 변환이다. 
 * Modeling and Removing Position and Selection Bias
 ## Experiment Results
 유튜브에서, 다음 볼 영화를 추천하는데 제안한 랭킹 시스템을 실험했다. 
