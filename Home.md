@@ -5,7 +5,7 @@
 ## Papers Review(2020.7.23~2020.09.)
 * [Wide & Deep Learning for Recommender Systems](https://github.com/luckyhj777/MachineLearning/wiki/wide&deepModel)
 * [Factorization Machines](https://github.com/luckyhj777/MachineLearning/wiki/factorizationMachines)
-* [Multitask Ranking System](https://github.com/luckyhj777/MachineLearning/wiki/MultitaskRankingSystem)
+* [Youtube Multitask System](https://github.com/luckyhj777/MachineLearning/wiki/YoutubeMultitaskSystem)
 
 ## Hands_on_ML Study(2019.5~2019.?)
 * [chapter1.The Machine Learning Landscape](https://github.com/luckyhj777/MachineLearning/wiki/chapt1_landscape)
