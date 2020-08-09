@@ -17,7 +17,13 @@ Multi-gate Mixture-of-Experts(MMoE) 라 불리는 최신 멀티 태스크 학슴
     * pair-wise와 list-wise는 추천 다양성을 증가시키지만, 여기서는 point-wise 랭킹을 통해 간단하고 효율적으로 많은 후보군에 적용한다.
 * Ranking Objectives
 * Modeling Task Relations and Conflicts with Multi-gate Mixture-of-Experts
-* Modeling and Removing Position and Selection Biases
+    * shared-bottom model 아키텍쳐에서 다중 타겟으로된 랭킹 시스템들이 흔히 이용된다. 그러나, 고정된 파라미터 공유 기술은 다중 목적함수를 학습하는데 태스크 간의 상관관계가 낮아서, 학습을 해칠 수 있다. 따라서, 우리는 다중 목적함수의 충돌을 완화하기 위해, 최근 모델 아키텍쳐인 multi-gate mixture-of experts를 적용하고 확장한다. 
+    * MMoE는 소프트 파라미터 공유 모델구조이다. 동시에 각각의 태스크에 대해 훈련된 게이팅 네트워크를 갖는 동시에 모든 태스크들 사이에 공유되는 expert를 가짐으로써 Mixture-of-experts(MoE)를 멀티태스크 학습에 적용한다. 
+    * MMoE 레이어는 shared-bottom 모델 대비 훨씬 더 많은 모델 파라미터들을 요구하지 않으면서 태스크 차이를 잡기 위해 설계된다. 
+    * 핵심은 공유 ReLU 레이어를  MoE 레이어로 교체하고 각각의 태스크에 대해 분리된 게이팅 네트워크를 추가하는 것이다. 
+    * 우리의 랭킹 시스템에서는 공유되는 히든 레이어의 상위에 expert를 추가한다. Mixture-of expert레이어가 입력으로부터 모듈화된 정보를 학습하는데 도움이 되기 때문이다 이것은 입력 레이어나 더 낮은 히든 레이어의 상위에 직접 이용될 때, 멀티모달 피쳐 공간을 더 잘 모델링할 수 있다. 그러나 직접 MoE 레이어를 인풋 레이어에 적용하는 것은 모델 훈련과 서빙 코스트를 매우 증가시킬 수 있다. 왜냐하면, 인풋 레이어의 차원은 보통 히든 레이터에 비해 훨씬 크기 때문이다.
+    * expert network의 구현은 ReLU 맥티베이션이 있는 멀티레이어 퍼셈트론과 동일하다. 주어진 태스크 k에 대해, 예측 yk와 마지막 히든레이어 hk, n개의 expert를 가진 MMoE 레이어의 태스크 k에 대한 출력 f^k(x)는 다음과 같이 표현될 수 있다. 
+* Modeling and Removing Position and Selection Bias
 ## Experiment Results
 유튜브에서, 다음 볼 영화를 추천하는데 제안한 랭킹 시스템을 실험했다. 
 유튜브는 매달 19억의 액티브 유저가 있는 가장 큰 영상 공유 플랫폼이다.  
