@@ -6,6 +6,7 @@
 * [Wide & Deep Learning for Recommender Systems](https://github.com/luckyhj777/MachineLearning/wiki/wide&deepModel)
 * [Factorization Machines](https://github.com/luckyhj777/MachineLearning/wiki/factorizationMachines)
 * [Youtube Multitask System](https://github.com/luckyhj777/MachineLearning/wiki/YoutubeMultitaskSystem)
+* [Outrageously Large Neural Networks: The Sparsely-Gated Mixture-of-Experts Layer](https://github.com/luckyhj777/MachineLearning/wiki/sparsely-gated_moe)
 
 ## Hands_on_ML Study(2019.5~2019.?)
 * [chapter1.The Machine Learning Landscape](https://github.com/luckyhj777/MachineLearning/wiki/chapt1_landscape)
