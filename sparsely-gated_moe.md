@@ -27,5 +27,15 @@ Appendix B.
         * 간단한 백프로퍼게이션에 의해 모델의 나머지와 함께 게이팅 네트워크를 훈련한다. 
         * 1보다 큰 k를 선택하면, 탑 k의 expert들에 대한 게이트 값은 게이팅 네트워크의 웨이트에 관하여 0이 아닌 파생값을 가지게 된다.    
 ## Addressing performance challenges
+* The shrinking Batch Problem
+    * Mixing Data Parallelism and Model Parallelism
+    * Taking Advantages of Convolutionality
+    * Increasing Batch Size for a Recurrent MoE
+* Network Bandwidth
+    * 분산 컴퓨팅에서 주요 성능 문제는 네트워크 bandwidth이다. 
+    * expert들은 변화없고, 게이팅 파라미터들의 수는 작기 때문에, 커뮤니케이션의 대부분은 네트워크를 교차하여 expert들의 인풋과 아웃풋을 보내는 것을 포함한다.
+    * 계산 효율을 유지하기 위해, expert의 계산률은 계산 장비의 네트워크 capacity를 초과해야한다.
+    * 실험에서, 수천개의 RELU activated unit을 담는 하나의 히든 레이터로 된 expert를 이용한다. expert의 weight matrix는 인풋 크기 * 히든 크기와 히든 크기 * 아웃풋 크기이므로 인풋과 아웃풋 대비 계산률은 히든 레이어의 크기와 같다. 더 큰 히든 레이어, 또는 더 많은 히든 레이어들을 이용함으로써 계산 효율을 증가시킬 수 있다. 
 ## Balancing expert utilization
+* 
 ## Experiments
