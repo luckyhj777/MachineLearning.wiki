@@ -14,10 +14,21 @@
 * Search Session MDP
 7. 위를 토대로, Markov decision process를 정의해보면, 
 q는 쿼리, D는 q와 관련된 아이템의 집합, k는 한 페이지에 보여지는 아이템의 수, q,D,K에 관한 MDP는 튜플 M=<T, H, S, A, R, P>이다. T = |D|/K(최대 결정 스텝. H : 모든 가능한 아이템페이지 히스토리의 집합. S= HC U HB U HL은 상태 스페이스, A는 액션, R은 reward function, P는 state 전환 함수. 
+P(C(ht), a, s') = { if s' = B(ht+1), b(ht+1), if s' = L(ht+1), l(ht+1), if s' = C(ht+1), c(ht+1)}
 ## Analysis of SSMDP
+SSMDP가 잘 정의됨을 보여주기 위해, SSMDP에서 state들의 markov 속성을 확인하고, reward discountrate에 기반한 분석 수행에 기반하여, reward function을 제공한다.
 * Markov Property
+    * markov property는 MDP내에서 경험된 모든 state-action sequence에 대해, 다음과 같음을 의미한다. (즉 과거를 컴팩트하게 유지/ 요약한다는 뜻.) PR(st|s0,a0, s1,a1,..., st-1, at-1) = Pr(st|st-1, at-1)
+    * search session MDP는 Markov property를 갖는다.
+    * 검색세션 MDP M = <T, H, S, A, R, P>의 각 스테이트 s는 Markovian이다. 
 * Reward Function
+    * 온라인 LTR도메인에서, 이용자 클릭이 흔히 이용되지만, E-commerce에서는 이용자와 seller 사이의 성공적인 트랜잭션이 더 중요하다. 
+    * 그러므로 reward 설정은 더 많은 성공적인 트랜잭션을 하도록 디자인된다. 
+    * m(ht+1)은 ht+1의 기대 거래 가격이다.
+    * R(C(ht), a, s') = {if s' = B(ht+1), m(ht+1)}, otherwise, 0)
 * Discount Rate
+    * discount rate는 agent의 목적함수에서 미래 reward의 중요도를 정의하는, MDP에서 중요한 파라미터이다. 
+    * discount rate의 적절한 값을 찾기 위해, long-time 누적 reward를 최대화하는 목적함수가 얼마나 검색 엔진의 경제적 성능을 개선하는 목표와 관련있는지 분석한다. 
 ## Algorithm
 * The DPG-FBE Algorithm
 ## Experiments
