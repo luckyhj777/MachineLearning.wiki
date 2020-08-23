@@ -31,4 +31,16 @@ SSMDP가 잘 정의됨을 보여주기 위해, SSMDP에서 state들의 markov �
     * discount rate의 적절한 값을 찾기 위해, long-time 누적 reward를 최대화하는 목적함수가 얼마나 검색 엔진의 경제적 성능을 개선하는 목표와 관련있는지 분석한다. 
 ## Algorithm
 * The DPG-FBE Algorithm
+    * deterministic policy gradient(DPG) 알고리즘을 이용하여 학습한다. stochastic policy gradient algorithm은 특히 action의 차원이 많으면, 계산하는데 더 많은 샘플을 요구하기 때문에. 
+    * 
 ## Experiments
+온라인 쇼핑 시뮬레이터를 구현하고, DPG-FBE와 LTR알고리즘을 테스트하는 simulated 실험과, TaoBao에 적용하는 실제 적용의 두 실험을 수행한다.
+* Simulation
+    * Taobao에 있는 아이템의 통계정보와 이용자 행위에 기반하여 구성한다. 
+    * 랭킹 액션 하의 아이템 x의 랭킹 스코어는 두 벡터의 내적이다.
+    * 드레스의 아이템 카테고리와 관련된 20개의 주요 피쳐들(가격, 품질)을 선택하고, 모든 드레스 카테고리의 아이템으로 근사된 분포로부터 샘플링된 1000개의 아이템들에 의해 item집합 D를 생성한다.
+    * 하나의 검색 세션에서 각 페이지는 10개의 아이템들을 담는다.
+    * 각각의 랭킹 라운드에서, 이용자는 이용자 행위 모델에 의해 시뮬레이트된 현재 아이템 페이지에서 수행한다. 
+    * 각각의 가능한 이용자 수행 확률을 출력한다.
+    * 하나의 검색 세션은 이용자 구입 또는 떠남으로 끝난다.
+* Application
