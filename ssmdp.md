@@ -32,6 +32,8 @@ SSMDP가 잘 정의됨을 보여주기 위해, SSMDP에서 state들의 markov �
 ## Algorithm
 * The DPG-FBE Algorithm
     * deterministic policy gradient(DPG) 알고리즘을 이용하여 학습한다. stochastic policy gradient algorithm은 특히 action의 차원이 많으면, 계산하는데 더 많은 샘플을 요구하기 때문에. 
+    * 문제
+    * 이 문제를 풀기 위해 reinforcement learning 접근에 기반한 모델과 유사한 방법을 이용한다. 
     * 
 ## Experiments
 온라인 쇼핑 시뮬레이터를 구현하고, DPG-FBE와 LTR알고리즘을 테스트하는 simulated 실험과, TaoBao에 적용하는 실제 적용의 두 실험을 수행한다.
