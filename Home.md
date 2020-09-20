@@ -8,6 +8,8 @@
 * [Youtube Multitask System](https://github.com/luckyhj777/MachineLearning/wiki/YoutubeMultitaskSystem)
 * [Outrageously Large Neural Networks: The Sparsely-Gated Mixture-of-Experts Layer](https://github.com/luckyhj777/MachineLearning/wiki/sparsely-gated_moe)
 * [RLtoRank in E-Commerce Search Engine:Formalization, Analysis, and Application](https://github.com/luckyhj777/MachineLearning/wiki/ssmdp)
+* [Personalizing Session-based Recommendations with Hierarchical Recurrent Neural Networks](https://github.com/luckyhj777/MachineLearning/wiki/hrnn)
+
 
 ## Hands_on_ML Study(2019.5~2019.?)
 * [chapter1.The Machine Learning Landscape](https://github.com/luckyhj777/MachineLearning/wiki/chapt1_landscape)
