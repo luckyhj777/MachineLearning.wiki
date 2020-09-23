@@ -49,15 +49,13 @@ GRU(user)의 가중치는 세션들 사이에서만 업데이트된다.
 각 세션 두번째 아이템은 출력을 구성한다. 
 그 출력은 다음 이터레이션의 입력으로 이용된다. 
 미니배치의 한 세션이 끝날 때, GRU(user)의 히든 스테이트를 초기화하기 위해 Equation(3)이 이용되고, 출현하는 세션에 대한 GRU(ses)의 히든 스테이트를 초기화하기 위해 Equation(4)가 이용된다.
-이용자가 완벽하게 처리 되어질 때, GRU(user) 과 GRU(ses)의 히든 스테이트는 미니배치의 플레이스에 있는 다음 이용자가 들어간다.
+이용자가 완벽하게 처리 되어질 때, GRU(user) 과 GRU(ses)의 히든 스테이트는 미니배치의 플레이스에 있는 다음 이용자가 입력된다.
 
 ## Experiments
 1. Datasets
-
 2. Baselines and parameter tuning
-
+PPOP, Item-KNN, RNN, RNN Concat과 비교. 
 3. Results
-
 ## Related Work
 
 ## Conclusion
