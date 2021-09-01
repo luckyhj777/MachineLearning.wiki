@@ -1,3 +1,7 @@
+## Papers Review
+* Probabilistic Matrix Factorization(https://github.com/luckyhj777/MachineLearning/wiki/PMF)
+* Modeling User Exposure in Recommendation(https://github.com/luckyhj777/MachineLearning/wiki/ExpoMF)
+
 ## Papers
 * [Convolutional latent semantic model(CLSM)](https://github.com/luckyhj777/MachineLearning/wiki/clsm)
 * [Reading Wikipedia to Answer Open-Domain Questions(DrQA)](https://github.com/luckyhj777/MachineLearning/wiki/DrQA)
