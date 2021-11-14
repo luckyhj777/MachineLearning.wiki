@@ -1,4 +1,5 @@
 ## Papers Review(2021)
+* [Factorization Machines](https://github.com/luckyhj777/MachineLearning/wiki/fm)
 * Probabilistic Matrix Factorization(https://github.com/luckyhj777/MachineLearning/wiki/PMF)
 * Modeling User Exposure in Recommendation(https://github.com/luckyhj777/MachineLearning/wiki/ExpoMF)
 
