@@ -32,5 +32,7 @@ fm은 모든 중첩된 변수 interaction들을 모델링하지만, SVM과 같�
 (3) FM은 실수 feature vector로 동작 가능하다. 대조적으로, SOTA 모델들은 매우 제한된 입력데이터에서만 동작한다. 인풋데이터의 feature vector들을 정의함으로써, FM이 biased MF, SVD++, PITF, FPMC를 모방할 수 있다.
 
 ## PREDICTION UNDER SPARSITY
+이 논문에서 x개 매우 스파스한 문제를 처리한다. 즉, 벡터 x의 엘리먼트 xi는 대부분 0이다.
+m(x)가 0이 아닌 엘리먼트의 수라 하자.  
 
 ## FACTORIZATION MACHINES(FM)
